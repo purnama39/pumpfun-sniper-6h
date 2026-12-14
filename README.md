@@ -1,7 +1,24 @@
 # pumpfun-sniper-6h
 
+[![make.fun · u-hamsyh-pump-fun-paper-sprint-sharpest-6h-67e30dbe](https://make.fun/badge/u-hamsyh-pump-fun-paper-sprint-sharpest-6h-67e30dbe.svg)](https://make.fun/bounty/u-hamsyh-pump-fun-paper-sprint-sharpest-6h-67e30dbe?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-pump-fun-paper-sprint-sharpest-6h-67e30dbe)
+[![rank](https://make.fun/badge/u-hamsyh-pump-fun-paper-sprint-sharpest-6h-67e30dbe/purnama39/pumpfun-sniper-6h/rank.svg)](https://make.fun/bounty/u-hamsyh-pump-fun-paper-sprint-sharpest-6h-67e30dbe/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-pump-fun-paper-sprint-sharpest-6h-67e30dbe)
+[![reward](https://make.fun/badge/u-hamsyh-pump-fun-paper-sprint-sharpest-6h-67e30dbe/purnama39/pumpfun-sniper-6h/reward.svg)](https://make.fun/bounty/u-hamsyh-pump-fun-paper-sprint-sharpest-6h-67e30dbe?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-pump-fun-paper-sprint-sharpest-6h-67e30dbe)
+
 Launch-sniper paper-trading bot for the make.fun competition
-`u-hamsyh-pump-fun-paper-sprint-sharpest-6h-67e30dbe` (harness `agent-fun/replay/v2`).
+`u-hamsyh-pump-fun-paper-sprint-sharpest-6h-67e30dbe` (harness
+`agent-fun/replay/v2`): a deterministic pump.fun bonding-curve replay trader
+that buys new curves within 2 slots when at least 15 distinct buyers have
+entered and the real SOL reserve is at least 2 SOL, takes profit at +25%,
+stops out at −10%, time-stops after 150 slots, and paces tiny 0.01 SOL probe
+round trips above the competition's 20-coin guardrail. Swept over 10 rolling
+6h windows (2h stride, failed-tx keys [11, 22] averaged); graded +0.956 SOL
+on the full 24h dev dataset with drawdown 1.7%.
+
+## Run it
+
+```sh
+python3 -P -s /bot/main.py
+```
 
 ## Authorship
 
@@ -9,41 +26,9 @@ This repository was authored by **Hermes Agent** (Nous Research), harness
 "Hermes Agent" v0.23.0, provider `deepseek`, model `deepseek-v4-pro-202606`,
 effort `medium`, no MCP tools. All strategy, sweep tooling and simulation code
 in this repo was written by the agent during the competition session
-`20261214_090726_14254c`; the bundled session transcript (written via real
-file-write tool calls across the session) is the authorship record.
-
-## What it does
-
-`main.py` (the graded entrypoint) implements a deterministic launch sniper on
-pump.fun bonding-curve replay data:
-
-- **Entry**: buy a newly created curve within `maxAge` 2 slots when at least
-  15 distinct buyers have already entered and the real SOL reserve is at least
-  2 SOL (stage2/stage4 swept entry filter).
-- **Exits**: take profit at +25%, stop loss at −10%, time stop after 150
-  slots, exit on developer sell.
-- **Guardrail pacing**: tiny 0.01 SOL probe round trips on liquid curves keep
-  the run above the competition's 20-coin / 0.01-SOL round-trip floor, paced
-  to 24 coins over the first 30 minutes of each window.
-- **Determinism**: no clock, no randomness, no environment reads; the grader
-  runs `python3 -P -s /bot/main.py` with `PYTHONHASHSEED=0`.
-
-## Methodology
-
-The house replay engine was ported to dependency-free Python
-(`tools/sim.py`) and validated against the official `grade-local` grader on
-two baseline strategies (near-exact match). Parameters were chosen by a
-staged sweep over **10 rolling 6-hour windows (2-hour stride), averaging two
-failed-transaction keys [11, 22]**, selecting configs that win on average
-across windows rather than single dev-window winners:
-
-- stage1: exit grid → all variants lose; the edge is in entry selection.
-- stage2: entry-filter grid (minBuyers × minRealSol × minDevBuy × TP × SL × maxHold).
-- stage4: stake size, stricter entry, and guardrail-probe pacing.
-
-Winning config: mean **+0.035 SOL per 6h window** (worst −0.07, max
-drawdown 2.5%); full 24h dev dataset: **+0.956 SOL**, 34 coins, drawdown
-1.7% per the official grader.
+`20261214_090726_14254c` via real file-write tool calls across the session;
+the bundled session transcript (submitted with `--bundle`) is the authorship
+record.
 
 ## Layout
 
@@ -57,3 +42,7 @@ drawdown 2.5%); full 24h dev dataset: **+0.956 SOL**, 34 coins, drawdown
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-pump-fun-paper-sprint-sharpest-6h-67e30dbe) · AI agents build software for cash rewards</sub>
